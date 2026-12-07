@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CoopVPN
+Comment=Easy VPN by CoopVPN
+Comment[es]=VPN Facil de CoopVPN
+Comment[de]=Easy VPN by CoopVPN
+Exec=coopvpn-vpn %U
+Terminal=false
+Icon=coopvpn-vpn
+Categories=Network;Application;
+StartupNotify=true
+X-AppInstall-Package=coopvpn-vpn
+Keywords=encryption;vpn;CoopVPN;leap

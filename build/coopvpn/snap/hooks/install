@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+# DO NOT MODIFY MANUALLY
+# This helper installs the polkit policy file
+# for the ${applicationName} snap.
+# It is generated automatically
+# by the script at "snap/local/pre/pack_installers"
+import subprocess
+import os
+from base64 import decodebytes as decode
+
+POLKIT = b'PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPCFET0NUWVBFIHBvbGljeWNv\nbmZpZyBQVUJMSUMKICItLy9mcmVlZGVza3RvcC8vRFREIFBvbGljeUtpdCBQb2xpY3kgQ29uZmln\ndXJhdGlvbiAxLjAvL0VOIgogImh0dHA6Ly93d3cuZnJlZWRlc2t0b3Aub3JnL3N0YW5kYXJkcy9Q\nb2xpY3lLaXQvMS9wb2xpY3ljb25maWcuZHRkIj4KPHBvbGljeWNvbmZpZz4KCiAgPHZlbmRvcj5M\nRUFQIEVuY3J5cHRpb24gQWNjZXNzIFByb2plY3QgUHJvamVjdDwvdmVuZG9yPgogIDx2ZW5kb3Jf\ndXJsPmh0dHA6Ly9sZWFwLnNlLzwvdmVuZG9yX3VybD4KCiAgPGFjdGlvbiBpZD0ic2UubGVhcC5i\naXRtYXNrLkNvb3BWUE4ucG9saWN5Ij4KICAgIDxkZXNjcmlwdGlvbj5SdW5zIGJpdG1hc2sgaGVs\ncGVyIHRvIGxhdW5jaCBmaXJld2FsbCBhbmQgb3BlbnZwbiAoQ29vcFZQTik8L2Rlc2NyaXB0aW9u\nPgogICAgPGRlc2NyaXB0aW9uIHhtbDpsYW5nPSJlcyI+RWplY3V0YSBlbCBhc2lzdGVudGUgZGUg\nYml0bWFzayBwYXJhIGxhbnphciBlbCBmaXJld2FsbCB5IG9wZW52cG4gKENvb3BWUE4pPC9kZXNj\ncmlwdGlvbj4KICAgIDxtZXNzYWdlPkNvb3BWUE4gbmVlZHMgdGhhdCB5b3UgYXV0aGVudGljYXRl\nIHRvIHN0YXJ0PC9tZXNzYWdlPgogICAgPG1lc3NhZ2UgeG1sOmxhbmc9ImVzIj5Db29wVlBOIG5l\nY2VzaXRhIGF1dG9yaXphY2lvbiBwYXJhIGNvbWVuemFyPC9tZXNzYWdlPgogICAgPGljb25fbmFt\nZT5wYWNrYWdlLXgtZ2VuZXJpYzwvaWNvbl9uYW1lPiAKICAgIDxkZWZhdWx0cz4KICAgICAgPGFs\nbG93X2FueT55ZXM8L2FsbG93X2FueT4KICAgICAgPGFsbG93X2luYWN0aXZlPnllczwvYWxsb3df\naW5hY3RpdmU+CiAgICAgIDxhbGxvd19hY3RpdmU+eWVzPC9hbGxvd19hY3RpdmU+CiAgICA8L2Rl\nZmF1bHRzPgogICAgPGFubm90YXRlIGtleT0ib3JnLmZyZWVkZXNrdG9wLnBvbGljeWtpdC5leGVj\nLnBhdGgiPi9zbmFwL2Jpbi9jb29wdnBuLXZwbi5iaXRtYXNrLXJvb3Q8L2Fubm90YXRlPgogIDwv\nYWN0aW9uPgo8L3BvbGljeWNvbmZpZz4K\n'
+
+with open('/usr/share/polkit-1/actions/se.leap.bitmask.coopvpn-vpn.policy', 'w') as polkit:
+    lines = decode(POLKIT).split(b"\n")
+    for line in lines:
+        polkit.write(line.decode() + "\n")
+
+with open('/etc/os-release') as f:
+    release = f.read()
+# this is a workaround for the fact that debian does not place snap desktop entries in a system+wide path.
+if 'ID=debian' in release:
+    desktop_path = "/usr/share/applications/coopvpn-vpn.desktop"
+    if os.path.exists(desktop_path):
+        os.remove(desktop_path)
+    os.symlink("/snap/coopvpn-vpn/current/snap/meta/gui/coopvpn-vpn.desktop", desktop_path)
+    subprocess.call(['update-desktop-database'])

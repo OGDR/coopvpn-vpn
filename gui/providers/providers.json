@@ -1,0 +1,23 @@
+{
+    "default": "coopvpn",
+    "providers": [
+        {
+            "provider": "coopvpn",
+            "name": "CoopVPN",
+            "applicationName": "CoopVPN",
+            "binaryName": "coopvpn-vpn",
+            "auth": "anon",
+            "providerURL": "https://beta.coopvpn.net",
+            "tosURL": "https://bitmask.net",
+            "helpURL": "https://bitmask.net/en/help",
+            "askForDonations": true,
+            "donateURL": "",
+            "apiURL": "https://beta.coopvpn.net/api",
+            "apiVersion": 5,
+            "STUNServers": [],
+            "countryCodeLookupURL": "",
+            "timeStamp": "2026-12-06 12:59:19",
+            "caCertString": "<key>\n-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIM5wKMKH2vp8UAmuMW7jqtmc/Npw5JQwdmKL2nV8cqBg\n-----END PRIVATE KEY-----\n</key>\n<cert>\n-----BEGIN CERTIFICATE-----\nMIIBYDCCAQegAwIBAgIQMEFt/FspkpGkQIDkJEgoXjAKBggqhkjOPQQDAjAXMRUw\nEwYDVQQDEwxiZXRhLmxlYXAuc2UwHhcNMjYwODIwMDY0MTA4WhcNMjYwOTEzMDY0\nMTA4WjAUMRIwEAYDVQQDEwlVTkxJTUlURUQwKjAFBgMrZXADIQCeinee/v8Zlw/9\n1qixNpLCwE8xh94ZaIJ/8rAWO5y5TaNnMGUwDgYDVR0PAQH/BAQDAgeAMBMGA1Ud\nJQQMMAoGCCsGAQUFBwMCMB0GA1UdDgQWBBTYGAzTjd6aKIuXSv1W/U2f6QPOlDAf\nBgNVHSMEGDAWgBQIdFpEFudhHttDSywCC9vunhd31TAKBggqhkjOPQQDAgNHADBE\nAiBhg7byrwHEG5fyLULOPfpews77xGF8kDSAIFAA1/wZ2wIgFMK4btqkZ6djBjTt\nRvjPUElgr7gsoJDmcctvB87IBj0=\n-----END CERTIFICATE-----\n</cert>\n<ca>\n-----BEGIN CERTIFICATE-----\nMIIBcjCCARigAwIBAgIBATAKBggqhkjOPQQDAjAfMR0wGwYDVQQDExRDTj1Db29w\nIGJldGEgUm9vdCBDQTAeFw0yNjAzMjAxMjM4MjVaFw0zMTAzMjAxMjQzMjVaMB8x\nHTAbBgNVBAMTFENOPUNvb3AgYmV0YSBSb290IENBMFkwEwYHKoZIzj0CAQYIKoZI\nzj0DAQcDQgAEazOxKTrFlxHCKszepWlhDUCEeYiyCTacKkhp7pP5B22tPNyoQklC\n8VGTrIaAXnLsubLNdxh5nMkr3LmPUF2AyKNFMEMwDgYDVR0PAQH/BAQDAgKkMBIG\nA1UdEwEB/wQIMAYBAf8CAQEwHQYDVR0OBBYEFPD8IfwU8c4cvIt97Q90guapPhXK\nMAoGCCqGSM49BAMCA0gAMEUCIQDGmuGXA0+uQv52H9oc/Gwu1NWIgV8JhdIasR5v\nw2X1AQIgK1375W4zG/gdq1Nq78N6qDSL+arHWLSbq297Tk8kio0=\n-----END CERTIFICATE-----\n</ca>"
+        }
+    ]
+}
