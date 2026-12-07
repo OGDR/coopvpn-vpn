@@ -1,48 +1,25 @@
 CoopVPN Desktop Client
-A CoopVPN-branded desktop VPN client based on Bitmask VPN, developed by the LEAP Encryption Access Project.
-This repository contains the application source code with CoopVPN provider configuration and custom GUI branding.
-Features
-CoopVPN provider configuration
-Custom CoopVPN GUI theme and artwork
-Qt 6 desktop interface
-OpenVPN integration
-Linux desktop support
-Building from Source
-Built and tested on Artix Linux. Intended for Arch-based distributions.
-Requirements
-Go
-Qt 6
-Qt 6 development tools
-Make
-Git
-OpenVPN
-Python
-Build Instructions
-git clone https://github.com/OGDR/coopvpn-vpn.git
-cd coopvpn-vpn
-
-export PROVIDER=coopvpn
-export LRELEASE=/usr/lib/qt6/bin/lrelease
-
-make vendor
-make build
-Packaging and Installation
-The PKGBUILD is maintained separately:
-OGDR/coopvpn-vpn-git
-Artix Linux
-Install the required build tools:
+CoopVPN-branded desktop VPN client based on Bitmask VPN.
+About
+This is a customized Bitmask VPN client featuring CoopVPN provider configuration and custom GUI branding.
+Built and tested on Artix Linux.
+Installation
+The PKGBUILD is available here:
+https://github.com/OGDR/coopvpn-vpn-git
+Install the build dependencies:
 sudo pacman -S --needed base-devel git
-Clone the packaging repository:
+Clone the PKGBUILD repository:
 git clone https://github.com/OGDR/coopvpn-vpn-git.git
 cd coopvpn-vpn-git
 Build and install:
 makepkg -si
-Arch Linux
-The same PKGBUILD is intended for Arch Linux. Follow the installation instructions above.
+Supported Distributions
+Artix Linux (built and tested)
+Arch Linux (intended)
 Uninstall
 sudo pacman -R coopvpn-vpn-git
 Credits
-LEAP Encryption Access Project
+LEAP
 Bitmask VPN
 CoopVPN
 License
